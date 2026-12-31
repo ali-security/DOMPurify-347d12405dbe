@@ -5,6 +5,8 @@ export const ERB_EXPR = seal(/<%[\w\W]*|^[\w\W]*%>/g);
 export const TMPLIT_EXPR = seal(/\${[\w\W]*/g);
 // Any marker the three expressions above react to
 export const TMPL_MARKER = seal(/{{|}}|\${|<%|%>/);
+// Trailing characters that can begin a marker across a text-node boundary
+export const TMPL_MARKER_TRAILING = seal(/[{}%$<]+$/g);
 export const NON_WHITESPACE = seal(/[^\t\n\f\r ]/);
 export const NUL = seal(/\x00/g); // eslint-disable-line no-control-regex
 // Comment data the HTML serializer writes but the parser ends early, or that
